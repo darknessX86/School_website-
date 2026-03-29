@@ -1,0 +1,227 @@
+/* =========================
+   GLOBAL
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  background: #2b2d31; /* Discord dark */
+  color: #dbdee1;
+}
+
+/* =========================
+   SIDEBAR (DISCORD STYLE)
+========================= */
+.sidebar {
+  width: 90px;
+  background: #1e1f22;
+  padding: 15px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sidebar h3 {
+  font-size: 12px;
+  text-align: center;
+  color: #b5bac1;
+  margin-bottom: 20px;
+  padding: 0 10px;
+}
+
+/* Server buttons */
+.sidebar ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sidebar ul li a {
+  width: 55px;
+  height: 55px;
+  background: #313338;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 12px;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Hover animation like Discord */
+.sidebar ul li a:hover {
+  background: #5865f2;
+  border-radius: 18px;
+  transform: translateY(-3px);
+}
+
+/* Active indicator */
+.sidebar ul li a::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  width: 5px;
+  height: 0;
+  background: #fff;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.sidebar ul li a:hover::before {
+  height: 30px;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+.content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+.section {
+  padding: 50px;
+  animation: fadeUp 0.7s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section h2 {
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7);
+  animation: zoom 10s infinite alternate;
+}
+
+@keyframes zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay h1 {
+  font-size: 40px;
+}
+
+.overlay p {
+  opacity: 0.9;
+}
+
+/* =========================
+   CARDS
+========================= */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #313338;
+  border-radius: 14px;
+  padding: 12px;
+
+  
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.card img {
+  width: 100%;
+  height: 35%;             /* 🔥 SMALLER IMAGE */
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;          /* prevents image from stretching */
+}
+
+.card p {
+  font-size: 13px;
+  line-height: 1.35;
+
+  flex: 1;                 /* 🔥 text fills remaining space */
+  overflow-y: auto;        /* scroll if too long */
+}
+
+#campus .card {
+  aspect-ratio: 1 / 1;
+}
+
+#campus .card img {
+  height: 70%;
+}
+
+/* =========================
+   EVENTS – BIGGER CARDS
+========================= */
+#events .cards {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+}
+
+#events .card {
+
+  padding: 18px;
+}
+
+#events .card img {
+  height: 65%;             /* bigger image */
+  object-fit: cover;
+}
